@@ -1,4 +1,4 @@
-.PHONY: help dark-colors build prerelease release clean
+.PHONY: help dark-colors test build prerelease release clean
 .DEFAULT := help
 
 MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
@@ -21,8 +21,11 @@ help:
 ##@ Development
 
 dark-colors:
-	php ./generate-dark-colors.php
+	python3 ./generate-dark-colors.py
 	git status --short
+
+test: ## Run tests
+	python3 -m unittest discover -s tests -v
 
 macos:
 	rsync -vaHzhP --no-g --no-o --delete-after $(INGREELAB_SRC_DIR)/ ~/Library/Containers/com.bodunov.galileo/Data/Documents/$(INGREELAB_SRC_DIR)/
